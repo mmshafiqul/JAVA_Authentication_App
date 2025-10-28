@@ -1,0 +1,63 @@
+PBKDF2 (Password-Based Key Derivation Function 2)
+
+PBKDF2 stands for Password-Based Key Derivation Function 2, and it is a cryptographic function that is commonly used for securely hashing passwords. The main goal of PBKDF2 is to make it computationally expensive to guess a password by applying a key derivation function multiple times (with iterations) and mixing in a salt value to protect against rainbow table attacks.
+
+How PBKDF2 Works:
+
+PBKDF2 applies a process that involves several important components:
+
+Password: The input that needs to be hashed, typically a user’s plaintext password.
+
+Salt: A random string added to the password before hashing. This prevents attackers from using precomputed tables (like rainbow tables) to guess passwords, as identical passwords will hash to different values because of different salts.
+
+Iterations: The number of times the algorithm is repeated to derive the final hash. The more iterations, the harder it is for attackers to compute the hash using brute-force or dictionary attacks.
+
+Key Length: The length of the output hash. For example, you might want a hash that's 256 bits long, which makes it harder to break.
+
+The PBKDF2 function then repeatedly applies a cryptographic hash function (such as SHA-256 or SHA-1) over the password + salt combination for a number of iterations, resulting in a derived key. This key is your final password hash, and it can then be stored securely (not the password itself).
+
+Why is PBKDF2 Important?
+
+Prevents Brute Force Attacks: The more iterations you apply in PBKDF2, the longer it takes to compute the hash. This makes brute-forcing (trying many passwords to find a match) more expensive.
+
+Prevents Rainbow Table Attacks: The salt ensures that even if two users have the same password, their hashes will be different because each password is hashed with a unique salt. Rainbow tables (which are precomputed tables for reversing hash functions) become ineffective because each hash is unique to the salt.
+
+Configurable Security: By adjusting the number of iterations, PBKDF2 can be made more secure over time as computing power increases. You can increase iterations (making it more computationally expensive to brute-force) when needed.
+
+Basic Steps of PBKDF2:
+
+Concatenate Password and Salt: The password and salt are combined. The salt is added to ensure that the same password will generate different hashes for different users.
+
+Apply a Hash Function: A cryptographic hash function (like HMAC-SHA-256) is applied to the password-salt combination, producing an intermediate result.
+
+Repeat: The hash function is applied multiple times (the number of iterations) to make the resulting key harder to compute.
+
+Generate Final Hash: After the specified number of iterations, the final output is the derived key (hash), which can then be stored safely.
+
+Example of How PBKDF2 is Used:
+
+Let's say you want to hash a password using PBKDF2. Here's a quick breakdown of the components involved:
+
+Password: "mySecurePassword"
+
+Salt: "randomSalt123"
+
+Iterations: 10000
+
+Key Length: 256 bits (32 bytes)
+
+Step-by-Step:
+
+Step 1: Combine the password ("mySecurePassword") with the salt ("randomSalt123").
+
+Step 2: Apply a hash function (e.g., HMAC-SHA-256) to the combined password and salt. This is done repeatedly for 10,000 iterations (for example).
+
+Step 3: The result after 10,000 iterations is the hashed password, which is stored.
+
+The salt and the number of iterations will typically be stored alongside the hash. This way, when a user tries to log in again, you can:
+
+Retrieve the salt and the hash.
+
+Hash the user’s entered password using the same salt and number of iterations.
+
+Compare the new hash with the stored hash to see if they match.
